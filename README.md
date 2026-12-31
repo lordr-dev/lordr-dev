@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="830" alt="I build tools that make hard tickets easier. Raj Prasad, support engineer, Sacramento.">
+    <img src="assets/banner-light.svg" width="830" alt="I build tools that make hard tickets easier. Raj Prasad, support engineer">
   </picture>
 </p>
 
