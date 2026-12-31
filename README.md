@@ -27,6 +27,6 @@ I choose the problem, direct the work and review it. Claude does most of the bui
 ### Toolbox
 
 - **Support:** Zendesk, Jira, Salesforce, Stripe
-- **Code:** Python, Go, TypeScript, JavaScript, Bash
+- **Code:** Python, Go, Rust, TypeScript, JavaScript, Bash
 - **Data:** PostgreSQL, MySQL, MariaDB
 - **Infrastructure:** Linux, Docker, Kubernetes, Helm, Terraform
