@@ -82,7 +82,7 @@ def banner(theme):
     ink = NAVY if day else "#070D15"
     head, sub = (NAVY, NAVY) if day else ("#F1F4F9", CLOUD)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img">'
-           '<title>I build tools that make hard tickets easier. Raj Prasad, support engineer, Sacramento.</title>'
+           '<title>I build tools that make hard tickets easier. Raj Prasad, support engineer.</title>'
            '<style>.a{animation:d 80s ease-in-out infinite alternate}.b{animation:d 120s ease-in-out infinite alternate-reverse}'
            '@keyframes d{from{transform:translateX(-14px)}to{transform:translateX(26px)}}'
            '@media (prefers-reduced-motion:reduce){.a,.b{animation:none}}</style>'
@@ -116,7 +116,7 @@ def banner(theme):
     out.append(f'<rect width="{W}" height="{H}" filter="url(#g)" opacity="{.16 if day else .12}"/>')
     out.append(BOLD.draw("I build tools", 36, 82, 44, head) + BOLD.draw("that make hard", 36, 130, 44, head)
                + BOLD.draw("tickets easier.", 36, 178, 44, head))
-    out.append(TEXT.draw("Raj Prasad, support engineer, Sacramento", 38, 214, 17, sub))
+    out.append(TEXT.draw("Raj Prasad, support engineer", 38, 214, 17, sub))
     return "".join(out) + "</g></svg>"
 
 
