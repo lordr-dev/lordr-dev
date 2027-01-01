@@ -1,0 +1,31 @@
+name: Redraw the room
+# Keeps the README room current: time of day, weather, latest commits and languages.
+# The picture lives alone on the "room" branch, so main gets no automatic commits.
+on:
+  schedule:
+    - cron: "23 */2 * * *"
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/room.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: room
+jobs:
+  draw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: pip install --quiet --break-system-packages pillow numpy uharfbuzz fonttools brotli
+      - run: mkdir "$RUNNER_TEMP/room" && python3 scripts/room.py room "$RUNNER_TEMP/room/room.svg"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Replace the picture if it changed
+        run: |
+          if git fetch --quiet --depth 1 origin room && git show FETCH_HEAD:room.svg | cmp --silent - "$RUNNER_TEMP/room/room.svg"; then echo "No change"; exit 0; fi
+          blob=$(git hash-object -w "$RUNNER_TEMP/room/room.svg")
+          tree=$(printf '100644 blob %s\troom.svg\n' "$blob" | git mktree)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git push --quiet --force origin "$(git commit-tree "$tree" -m "Redraw the room"):refs/heads/room"
