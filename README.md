@@ -15,7 +15,7 @@ I'm Raj. I've worked in support and support engineering at Wizards of the Coast 
 
 I now write in [Blood](https://github.com/anomalyco/blood), a new programming language, and these are the projects I've made with it.
 
-- [Blood of Argus](https://github.com/lordr-dev/blood-of-argus) finds out how your Hermes agent run died.
+- [Blood of Argus](https://lordr-dev.github.io/blood-of-argus/) finds out how your Hermes agent run died.
 - [Cold Slab](https://lordr-dev.github.io/cold-slab/) reads Mac crash reports and tells you why the app died.
 - [Webhook Breaker](https://lordr-dev.github.io/webhook-breaker/) shows the shortest way a lost, late or repeated webhook ends badly.
 - [Still Broken?](https://lordr-dev.github.io/still-broken/) retests a few Blood bugs on every release.
